@@ -43,7 +43,8 @@ const history=(s.metrics||[]).slice(-30).map(m=>({time:new Date(m.at).toLocaleTi
 const tradeSeller=countries.find(c=>c.id===(tradeData.mode==="buy"?tradeData.partner:selected.id));
 const tradeBuyer=countries.find(c=>c.id===(tradeData.mode==="buy"?selected.id:tradeData.partner));
 const tradeUnitPrice=tradeSeller?.prices?.[tradeData.resource]||0;
-const PURCHASE_RESERVE=50000;\nconst maxTradeQty=Math.max(0,Math.floor(Math.min(tradeSeller?.inventory?.[tradeData.resource]||0,Math.max(0,(tradeBuyer?.cash||0)-PURCHASE_RESERVE)/(tradeUnitPrice||Infinity))));
+const PURCHASE_RESERVE=50000;
+const maxTradeQty=Math.max(0,Math.floor(Math.min(tradeSeller?.inventory?.[tradeData.resource]||0,Math.max(0,(tradeBuyer?.cash||0)-PURCHASE_RESERVE)/(tradeUnitPrice||Infinity))));
 const selectedPartners=countries.filter(c=>c.id!==selected.id&&(c.mapId||"world")===(selected.mapId||"world")).map(c=>{const outgoing=s.transactions.filter(t=>t.from===selected.id&&t.to===c.id).reduce((v,t)=>v+t.total,0);const incoming=s.transactions.filter(t=>t.from===c.id&&t.to===selected.id).reduce((v,t)=>v+t.total,0);return{country:c.name,exports:outgoing,imports:incoming,total:outgoing+incoming}}).filter(x=>x.total>0);
 function executeTrade(){
 const buyer=selected,partner=countries.find(c=>c.id===tradeData.partner),r=resources.find(x=>x.id===tradeData.resource),qty=Math.max(1,Math.floor(Number(tradeData.qty)||1));
