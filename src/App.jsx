@@ -32,8 +32,7 @@ function SankeyPanel({transactions,countries}){
 const [clock,setClock]=useState(Date.now());
 useEffect(()=>{const id=setInterval(()=>setClock(Date.now()),15000);return()=>clearInterval(id)},[]);
 const recent=transactions.filter(t=>Number(t.at)>=clock-10*60*1000&&Number(t.at)<=clock);
-const countryMap=Object.fromEntries(countries.map(c=>[c.id,c]));
-const activeCountries=countries.filter(c=>recent.some(t=>t.from===c.id||t.to===c.id));
+const activeCountries=countries.filter(c=>recent.some(t=>t.to===c.id));
 const totals=resources.map(r=>({resource:r,total:recent.filter(t=>t.res===r.id).reduce((n,t)=>n+(Number(t.qty)||0),0)}));
 const links=resources.flatMap(r=>activeCountries.map(country=>({rid:r.id,rname:r.name,color:r.color,countryId:country.id,countryName:country.name,value:recent.filter(t=>t.res===r.id&&t.to===country.id).reduce((n,t)=>n+(Number(t.qty)||0),0)})).filter(x=>x.value>0));
 const max=Math.max(1,...links.map(x=>x.value));
