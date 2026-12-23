@@ -11,7 +11,7 @@ const resources=[
 {id:"battery",name:"건전지",unit:"개",unlock:2,icon:Battery,color:"#c3a1ff"},
 {id:"generator",name:"발전기",unit:"개",unlock:3,icon:Factory,color:"#ff9d83"}
 ];
-const defaultPrices={food:10000,energy:200,goods:2000,battery:2000,generator:50000};
+const defaultPrices={food:10000,energy:1600,goods:2000,battery:8000,generator:200000};
 const initial=[
 ["South Korea","대한민국","KR","KRW",1450,420000,37.5,127,"민주주의"],
 ["United States of America","미국","US","KRW",1,2400000,39,-97,"자본주의"],
@@ -28,7 +28,7 @@ const initial=[
 ].map((v,i)=>({geo:v[0],name:v[1],id:v[2],currency:"KRW",fx:1,cash:1200000,lat:v[6],lon:v[7],ideology:v[8],research:0,inventory:{food:800,energy:0,goods:0,battery:0,generator:0},prices:{...defaultPrices},partners:[],imports:0,exports:0,foodConsumption:20}));
 const fmt=n=>new Intl.NumberFormat("ko-KR",{maximumFractionDigits:0}).format(Number(n)||0);
 const usd=n=>"₩"+fmt(n);
-function readState(){try{const raw=localStorage.getItem("flowmap-v1");if(raw){const v=JSON.parse(raw);return{...v,defaultsVersion:3,capital:v.defaultsVersion===3?(v.capital??1200000):1200000,recurringOrders:v.recurringOrders||[],productionPlans:v.productionPlans||[],companies:v.companies||[],companyTrades:v.companyTrades||[],maps:v.maps||[{id:"custom-1",name:"내 지도 1"}],activeMapId:v.activeMapId||"custom-1",countries:(v.countries||initial).map(c=>{const mapId=c.mapId||(String(c.id).startsWith("C")?"custom-1":"world");return {...c,currency:"KRW",fx:1,prices:v.defaultsVersion===2?{...defaultPrices,...(c.prices||{})}:{...defaultPrices},mapId,partners:(v.countries||initial).filter(x=>x.id!==c.id&&(x.mapId||(String(x.id).startsWith("C")?"custom-1":"world"))===mapId).map(x=>x.id)}}),custom:(v.custom||[]).map(p=>({...p,mapId:p.mapId||"custom-1"}))}}}catch{}return{countries:initial.map(c=>({...c,mapId:"world"})),selected:"KR",capital:1200000,mode:"world",transactions:[],recurringOrders:[],productionPlans:[],companies:[],companyTrades:[],custom:[],maps:[{id:"custom-1",name:"내 지도 1"}],activeMapId:"custom-1",tradeMode:"manual",metrics:[],lastMetricAt:Date.now()}}
+function readState(){try{const raw=localStorage.getItem("flowmap-v1");if(raw){const v=JSON.parse(raw);return{...v,defaultsVersion:4,capital:v.defaultsVersion===3?(v.capital??1200000):1200000,recurringOrders:v.recurringOrders||[],productionPlans:v.productionPlans||[],companies:v.companies||[],companyTrades:v.companyTrades||[],maps:v.maps||[{id:"custom-1",name:"내 지도 1"}],activeMapId:v.activeMapId||"custom-1",countries:(v.countries||initial).map(c=>{const mapId=c.mapId||(String(c.id).startsWith("C")?"custom-1":"world");return {...c,currency:"KRW",fx:1,prices:v.defaultsVersion>=4?{...defaultPrices,...(c.prices||{})}:{...defaultPrices,...(c.prices||{}),energy:1600,battery:8000,generator:200000},mapId,partners:(v.countries||initial).filter(x=>x.id!==c.id&&(x.mapId||(String(x.id).startsWith("C")?"custom-1":"world"))===mapId).map(x=>x.id)}}),custom:(v.custom||[]).map(p=>({...p,mapId:p.mapId||"custom-1"}))}}}catch{}return{countries:initial.map(c=>({...c,mapId:"world"})),selected:"KR",capital:1200000,mode:"world",transactions:[],recurringOrders:[],productionPlans:[],companies:[],companyTrades:[],custom:[],maps:[{id:"custom-1",name:"내 지도 1"}],activeMapId:"custom-1",tradeMode:"manual",metrics:[],lastMetricAt:Date.now()}}
 function SankeyPanel({transactions,countries}){
 const [clock,setClock]=useState(Date.now());
 useEffect(()=>{const id=setInterval(()=>setClock(Date.now()),15000);return()=>clearInterval(id)},[]);
